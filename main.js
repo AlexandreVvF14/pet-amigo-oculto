@@ -10,7 +10,7 @@ function abrirPet() {
     resizable: false,
     alwaysOnTop: true,
     webPreferences: {
-        preload: path.join(__dirname, 'preload.js')
+      preload: path.join(__dirname, 'preload.js')
     }
   });
 
@@ -40,7 +40,7 @@ function criarTravessia(atual, vizinho, janela) {
   const origem = atual.workArea;
   const destino = vizinho.workArea;
 
-  // x para telas lado a lado, y para telas uma acima da outra.
+  // X para telas lado a lado, Y para telas uma acima da outra.
   for (const eixo of ['x', 'y']) {
     const lateral = eixo === 'x';
     const outroEixo = lateral ? 'y' : 'x';
@@ -135,19 +135,20 @@ function moverPet(janela) {
   let posicaoY = y;
   let ultimaDirecaoX = 0;
 
+  janela.webContents.send('pet:animacao', 'andando');
+
   const movimento = setInterval(() => {
     const destino = rota[0];
-
     const faltaX = destino.x - posicaoX;
+    const faltaY = destino.y - posicaoY;
     const direcaoX = Math.sign(faltaX);
 
-    if( direcaoX !== 0 && direcaoX !== ultimaDirecaoX) {
-        janela.webContents.send('pet:direcao', direcaoX);
-        ultimaDirecaoX = direcaoX;
+    if (direcaoX !== 0 && direcaoX !== ultimaDirecaoX) {
+      janela.webContents.send('pet:direcao', direcaoX);
+      ultimaDirecaoX = direcaoX;
     }
-    const faltaY = destino.y - posicaoY;
 
-    posicaoX += Math.sign(faltaX) * Math.min(4, Math.abs(faltaX));
+    posicaoX += direcaoX * Math.min(4, Math.abs(faltaX));
     posicaoY += Math.sign(faltaY) * Math.min(4, Math.abs(faltaY));
 
     janela.setBounds({ x: posicaoX, y: posicaoY });
@@ -158,6 +159,7 @@ function moverPet(janela) {
       if (rota.length === 0) {
         clearInterval(movimento);
         janela.removeListener('closed', cancelarMovimento);
+        janela.webContents.send('pet:animacao', 'parada');
         agendarMovimento(janela, 5000);
       }
     }

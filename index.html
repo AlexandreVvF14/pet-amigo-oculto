@@ -13,28 +13,36 @@
     }
 
     .pet {
-        width: 90vw;
-        height: 90vh;
-        object-fit: contain;
-        image-rendering: pixelated;
-        user-select: none;
-        app-region: drag;
+      width: 90vw;
+      height: 90vh;
+      object-fit: contain;
+      image-rendering: pixelated;
+      user-select: none;
+      app-region: drag;
     }
 
     .pet.virado-esquerda {
-        transform: scaleX(-1);
+      transform: scaleX(-1);
     }
-
   </style>
 </head>
 <body>
-  <img class="pet" src="./Ghosted.gif" alt="Ghosted" draggable="false">
-  <script>
-  const sprite = document.querySelector('.pet');
+  <img class="pet" src="./Aventureira_Parada.gif" alt="Aventureira" draggable="false">
 
-  window.pet.aoMudarDirecao((direcao) => {
-    sprite.classList.toggle('virado-esquerda', direcao === 1);
-  });
-</script>
+  <script>
+    const sprite = document.querySelector('.pet');
+    const animacoes = {
+      parada: './Aventureira_Parada.gif',
+      andando: './Aventureira_Andando.gif'
+    };
+
+    window.pet.aoMudarDirecao((direcao) => {
+      sprite.classList.toggle('virado-esquerda', direcao === 1);
+    });
+
+    window.pet.aoMudarAnimacao((animacao) => {
+      sprite.src = animacoes[animacao];
+    });
+  </script>
 </body>
 </html>
