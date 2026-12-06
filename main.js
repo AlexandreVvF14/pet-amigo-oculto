@@ -1,10 +1,12 @@
 const { app, BrowserWindow, screen } = require('electron');
 const path = require('node:path');
 
+const TAMANHO_JANELA = 240;
+
 function abrirPet() {
   const janela = new BrowserWindow({
-    width: 240,
-    height: 240,
+    width: TAMANHO_JANELA,
+    height: TAMANHO_JANELA,
     frame: false,
     transparent: true,
     resizable: false,
@@ -151,7 +153,12 @@ function moverPet(janela) {
     posicaoX += direcaoX * Math.min(4, Math.abs(faltaX));
     posicaoY += Math.sign(faltaY) * Math.min(4, Math.abs(faltaY));
 
-    janela.setBounds({ x: posicaoX, y: posicaoY });
+    janela.setBounds({
+      x: posicaoX,
+      y: posicaoY,
+      width: TAMANHO_JANELA,
+      height: TAMANHO_JANELA
+    });
 
     if (posicaoX === destino.x && posicaoY === destino.y) {
       rota.shift();
